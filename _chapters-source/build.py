@@ -203,16 +203,22 @@ def index_page(sheets):
                 cells.append(f'<li><a href="{slug}/{n}.html" aria-label="{name} {n}">{n}</a></li>')
             else:
                 cells.append(f'<li><span aria-label="{name} {n}, not yet written">{n}</span></li>')
-        block = [f'<section class="book">\n<h2>{name}</h2>', '<ol class="grid">', "  " + "".join(cells), "</ol>"]
+        count_note = f"{len(done)} of {count}" if done else "none yet"
+        block = [
+            f'<details class="book">\n<summary><h2>{name}</h2>'
+            f'<span class="count">{count_note}</span></summary>',
+            '<ol class="grid">', "  " + "".join(cells), "</ol>",
+        ]
         if done:
+            block.append('<details class="summaries">\n<summary>Chapter-by-chapter summaries</summary>')
             block.append('<ul class="titles">')
             for n, sheet in done:
                 block.append(
                     f'  <li><a href="{slug}/{n}.html">{name} {n}</a>'
-                    f'<span>{inline(sheet["subtitle"])}</span></li>'
+                    f'<span><strong>{inline(sheet["subtitle"])}.</strong> {inline(sheet["summary"])}</span></li>'
                 )
-            block.append("</ul>")
-        block.append("</section>")
+            block.append("</ul>\n</details>")
+        block.append("</details>")
         parts.append("\n".join(block))
     body = "\n\n".join(parts)
     return f"""<!DOCTYPE html>
@@ -238,7 +244,7 @@ def index_page(sheets):
 <header>
   <h1>Chapter by Chapter</h1>
   <p class="deck">A takeaway sheet for each chapter of the Book of Mormon: the setting, the people, who wrote it, the doctrine taught, a verse-by-verse outline, and a few insights.</p>
-  <p class="meta">{len(sheets)} of {len(ALL)} chapters so far. Chapters with a sheet are highlighted.</p>
+  <p class="meta">{len(sheets)} of {len(ALL)} chapters so far. Choose a book to see its chapters; those with a sheet are highlighted.</p>
 </header>
 
 <main>
