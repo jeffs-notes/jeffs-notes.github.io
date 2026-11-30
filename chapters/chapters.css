@@ -1,0 +1,108 @@
+/* Shared styles for the chapter sheets and their index. Colors and type match the home page. */
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --ink: #1c2430;
+  --muted: #566070;
+  --accent: #1f5f8b;
+  --rule: #d9dde4;
+  --wash: #e8eef5;
+  --font-display: "Figtree", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Literata", Georgia, "Times New Roman", serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15191f;
+    --surface: #1d232b;
+    --ink: #e8ebef;
+    --muted: #a3abb7;
+    --accent: #7db3dd;
+    --rule: #2e3640;
+    --wash: #1f2a36;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.65; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+.page { max-width: 44rem; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+
+nav.site { display: flex; flex-wrap: wrap; gap: 1.25rem; font-family: var(--font-display); font-size: 0.9rem; font-weight: 600; padding-bottom: 2.5rem; }
+nav.site a { text-decoration: none; }
+nav.site a[aria-current="page"] { color: var(--ink); }
+
+h1, h2 { font-family: var(--font-display); line-height: 1.2; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(1.9rem, 6vw, 2.6rem); font-weight: 700; letter-spacing: -0.01em; margin-bottom: 0.75rem; }
+.kicker { font-family: var(--font-display); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin: 0 0 0.6rem; }
+.deck { font-size: 1.15rem; color: var(--muted); margin: 0 0 1.25rem; }
+.meta { font-family: var(--font-display); font-size: 0.9rem; color: var(--muted); margin: 0 0 2rem; }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; font-family: var(--font-display); font-size: 0.9rem; font-weight: 600; margin: 0 0 1rem; }
+.actions button { font: inherit; color: var(--accent); background: none; border: 1px solid var(--rule); border-radius: 6px; padding: 0.35rem 0.8rem; cursor: pointer; }
+.actions button:hover { background: var(--wash); }
+
+/* Chapter sheet */
+main section { margin-top: 2.25rem; }
+main section h2 { font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding-bottom: 0.5rem; border-bottom: 1px solid var(--rule); margin-bottom: 0.9rem; }
+main p { margin: 0 0 0.75rem; }
+main ul, main ol { margin: 0; padding-left: 1.25rem; display: grid; gap: 0.45rem; }
+main li::marker { color: var(--muted); }
+
+dl.verses { margin: 0; display: grid; gap: 0.5rem; }
+dl.verses div { display: grid; grid-template-columns: 5.25rem 1fr; gap: 0.75rem; }
+dl.verses dt { font-family: var(--font-display); font-size: 0.875rem; font-weight: 700; color: var(--accent); padding-top: 0.15rem; white-space: nowrap; }
+dl.verses dd { margin: 0; }
+
+ul.quoted { list-style: none; padding: 0; gap: 0.75rem; }
+ul.quoted li { background: var(--surface); border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 6px; padding: 0.75rem 1rem; }
+ul.quoted .ref { display: block; font-family: var(--font-display); font-size: 0.875rem; font-weight: 700; color: var(--accent); }
+ul.quoted q { display: block; font-style: italic; quotes: none; }
+ul.quoted .why { display: block; color: var(--muted); font-size: 0.975rem; }
+
+ol.takeaways { gap: 0.7rem; }
+
+nav.pager { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); font-family: var(--font-display); font-weight: 600; }
+nav.pager a { text-decoration: none; }
+nav.pager a:hover { text-decoration: underline; }
+nav.pager span span, nav.pager a span { display: block; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+nav.pager .next { text-align: right; }
+nav.pager .all { font-size: 0.9rem; }
+
+/* Index of chapters */
+section.book { margin-top: 2rem; }
+section.book h2 { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.6rem; }
+ol.grid { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+ol.grid a, ol.grid span { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 6px; font-family: var(--font-display); font-size: 0.9rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+ol.grid span { color: var(--muted); border: 1px solid var(--rule); opacity: 0.6; }
+ol.grid a { background: var(--accent); color: var(--bg); text-decoration: none; }
+ol.grid a:hover { outline: 2px solid var(--accent); outline-offset: 2px; }
+ul.titles { list-style: none; margin: 0.9rem 0 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--rule); }
+ul.titles li { display: grid; grid-template-columns: 7rem 1fr; gap: 0.75rem; padding: 0.5rem 0; border-bottom: 1px solid var(--rule); }
+ul.titles a { font-family: var(--font-display); font-weight: 700; text-decoration: none; }
+ul.titles a:hover { text-decoration: underline; }
+ul.titles span { color: var(--muted); }
+
+footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); font-family: var(--font-display); font-size: 0.875rem; color: var(--muted); line-height: 1.55; }
+footer p { margin: 0 0 0.5rem; }
+
+@media (max-width: 30rem) {
+  dl.verses div { grid-template-columns: 1fr; gap: 0; }
+  ul.titles li { grid-template-columns: 1fr; gap: 0; }
+}
+
+@media print {
+  :root { --bg: #fff; --surface: #fff; --ink: #000; --muted: #333; --accent: #000; --rule: #999; color-scheme: light; }
+  body { font-size: 9.5pt; line-height: 1.35; }
+  .page { max-width: none; padding: 0; }
+  nav.site, nav.pager, .actions, footer { display: none; }
+  h1 { font-size: 16pt; margin-bottom: 4pt; }
+  .deck { font-size: 10pt; margin-bottom: 6pt; }
+  main section { margin-top: 9pt; }
+  main section h2 { margin-bottom: 4pt; padding-bottom: 2pt; }
+  main ul, main ol, dl.verses, ul.quoted { gap: 2pt; }
+  ul.quoted li { border: 0; padding: 0; }
+  main p { margin-bottom: 3pt; }
+  @page { margin: 0.6in; }
+}
