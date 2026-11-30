@@ -94,7 +94,9 @@ ul.titles li { display: grid; grid-template-columns: 6.5rem 1fr; gap: 0.75rem; p
 ul.titles a { font-family: var(--font-display); font-weight: 700; text-decoration: none; }
 ul.titles a:hover { text-decoration: underline; }
 ul.titles span { color: var(--muted); }
-ul.titles span strong { color: var(--ink); }
+ul.titles span strong { color: var(--ink); display: block; }
+ul.titles .points { display: flex; flex-wrap: wrap; gap: 0.15rem 0; font-family: var(--font-display); font-size: 0.92rem; }
+ul.titles .points span:not(:last-child)::after { content: "\00b7"; margin: 0 0.5rem; }
 
 footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); font-family: var(--font-display); font-size: 0.875rem; color: var(--muted); line-height: 1.55; }
 footer p { margin: 0 0 0.5rem; }

@@ -64,7 +64,7 @@ def inline(text):
 def parse(path):
     """Turn one sheet into {title, subtitle, summary, sections:[(heading, blocks)]}."""
     lines = path.read_text(encoding="utf-8").splitlines()
-    sheet = {"title": "", "subtitle": "", "summary": "", "sections": []}
+    sheet = {"title": "", "subtitle": "", "summary": "", "points": [], "sections": []}
     blocks = None
     for raw in lines:
         line = raw.rstrip()
@@ -76,6 +76,8 @@ def parse(path):
         elif line.startswith("## "):
             blocks = []
             sheet["sections"].append((line[3:].strip(), blocks))
+        elif blocks is None and line.lower().startswith("key points:"):
+            sheet["points"] = [p.strip() for p in line.split(":", 1)[1].split(";") if p.strip()]
         elif blocks is None:
             sheet["summary"] = line.strip().strip("*")
         elif line.startswith("- "):
@@ -213,9 +215,11 @@ def index_page(sheets):
             block.append('<details class="summaries">\n<summary>Chapter-by-chapter summaries</summary>')
             block.append('<ul class="titles">')
             for n, sheet in done:
+                points = "".join(f"<span>{inline(p)}</span>" for p in sheet["points"])
                 block.append(
                     f'  <li><a href="{slug}/{n}.html">{name} {n}</a>'
-                    f'<span><strong>{inline(sheet["subtitle"])}.</strong> {inline(sheet["summary"])}</span></li>'
+                    f'<span><strong>{inline(sheet["subtitle"])}</strong>'
+                    f'<span class="points">{points}</span></span></li>'
                 )
             block.append("</ul>\n</details>")
         block.append("</details>")

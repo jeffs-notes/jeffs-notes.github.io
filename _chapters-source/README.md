@@ -19,7 +19,7 @@ Do not edit the files in `chapters/<book>/` or `chapters/index.html` by hand. Th
 
 ## What a sheet looks like
 
-The first line is `# Book Chapter — Title`. The next paragraph, in bold, is the one-sentence summary. Then these sections, each starting with `## `:
+The first line is `# Book Chapter — Title`. The next paragraph, in bold, is the one-sentence summary. After it comes one line of three to five short phrases (three to five words each) naming what happens, separated by semicolons: `Key points: Nephi asks for famine; People repent, rain returns; ...`. These show on the index page. Then these sections, each starting with `## `:
 
 Setting, Who wrote this, People, Where this fits, Doctrine taught, Verses often quoted, Verse by verse, Takeaways.
 
